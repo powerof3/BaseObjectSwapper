@@ -36,6 +36,7 @@ namespace FormSwap
 		void LogFormSwaps() const;
 		void LogConflicts(const std::vector<std::string>& a_configs, const std::vector<std::string>& a_records);
 		void PrintConflicts() const;
+		bool ShowOldFolderWarning(std::string_view a_mod, std::string_view a_folder, std::string_view a_suffix) const;
 
 		SwapFormResult GetSwapData(const RE::TESObjectREFR* a_ref, const RE::TESForm* a_base);
 

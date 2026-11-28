@@ -27,6 +27,7 @@
 namespace distribution = clib_util::distribution;
 namespace editorID = clib_util::editorID;
 using namespace std::literals;
+using namespace RE::literals;
 
 // for visting variants
 template <class... Ts>

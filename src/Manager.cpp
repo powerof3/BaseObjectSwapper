@@ -19,8 +19,6 @@ namespace FormSwap
 			});
 			a_map.shrink_to_fit();
 		}
-
-
 	};
 
 	void FormEntries::Sort()
@@ -59,9 +57,13 @@ namespace FormSwap
 	{
 		REX::INFO("{:*^30}", "INI");
 
-		std::vector<std::string> configs = distribution::get_configs(R"(Data\)", "_SWAP"sv);
+		std::vector<std::string> configs = distribution::get_configs(R"(Data\BaseObjectSwapper)", "_SWAP"sv);
 
 		if (configs.empty()) {
+			if (ShowOldFolderWarning("Base Object Swapper", "BaseObjectSwapper", "_SWAP")) {
+				return;
+			}
+
 			REX::WARN("No .ini files with _SWAP suffix were found within the Data folder, aborting...");
 			return;
 		}
@@ -69,7 +71,7 @@ namespace FormSwap
 		REX::INFO("{} matching inis found...", configs.size());
 
 		std::uint32_t            fileIndex = 0;
-		std::vector<std::string> records{}; // store non conditional swaps for conflict logging
+		std::vector<std::string> records{};  // store non conditional swaps for conflict logging
 
 		for (auto& path : configs) {
 			fileIndex++;
@@ -269,6 +271,45 @@ namespace FormSwap
 		if (const auto console = RE::ConsoleLog::GetSingleton(); hasConflicts) {
 			console->Print("[BOS] Conflicts found, check po3_BaseObjectSwapper.log in %s for more info\n", SKSE::log::log_directory()->string().c_str());
 		}
+	}
+
+	bool Manager::ShowOldFolderWarning(std::string_view a_mod, std::string_view a_folder, std::string_view a_suffix) const
+	{
+		auto oldConfigs = distribution::get_configs(R"(Data\)", a_suffix);
+		if (!oldConfigs.empty()) {
+			class ResultCallback : public RE::IMessageBoxCallback
+			{
+			public:
+				void operator()(std::uint8_t a_button) override
+				{
+					if (a_button == 1) {
+						REX::W32::TerminateProcess(REX::W32::GetCurrentProcess(), EXIT_FAILURE);  // Main->quitGame has a weird delay
+					}
+				}
+			};
+
+			const auto count = oldConfigs.size();
+			auto       message = std::format(
+				"{}\n\n"
+				"Found {} {} INI(s) in Data folder. These configs are no longer loaded by {} {}.\n\n"
+				"Move them to Data\\{}, or run powerofthree's Config Updater (MO2 plugin or Vortex extension) to update them automatically.",
+				a_mod, count, a_suffix, a_mod, Version::NAME, a_folder);
+
+			REX::WARN("{}: {} {} INI(s) in Data not loaded. Move them to Data\\{}:", a_mod, count, a_suffix, a_folder);
+			for (const auto& config : oldConfigs) {
+				REX::WARN("\t{}", config);
+			}
+
+			RE::BSString               gameMessage{ message };
+			RE::BSTArray<RE::BSString> buttons{ *"sOk"_gs, *"sExitGameAffirm"_gs };
+
+			const RE::BSTSmartPointer<RE::IMessageBoxCallback> callback{ RE::make_smart<ResultCallback>() };
+			RE::MessageBoxMenu::Create(gameMessage, callback, 0, RE::WARNING_TYPES::kInGameMessage, RE::UI_DEPTH_PRIORITY::kMessage, buttons);
+
+			return true;
+		}
+
+		return false;
 	}
 
 	const FormEntries* Manager::GetBaseEntries(RE::FormID a_formID) const
