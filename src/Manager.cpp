@@ -64,7 +64,7 @@ namespace FormSwap
 				return;
 			}
 
-			REX::WARN("No .ini files with _SWAP suffix were found within the Data folder, aborting...");
+			REX::WARN("No .ini files with _SWAP suffix were found in Data/BaseObjectSwapper folder, aborting...");
 			return;
 		}
 
@@ -171,6 +171,8 @@ namespace FormSwap
 				}
 			}
 		}
+
+		RE::ClearFileCache();
 
 		for (auto& formEntries : baseEntryMap | std::views::values) {
 			formEntries.Sort();

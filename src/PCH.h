@@ -122,6 +122,20 @@ private:
 	std::vector<std::pair<K, D>> _map{};
 };
 
+inline bool icontains_fast(std::string_view a_str, std::string_view a_substr)
+{
+	constexpr auto ascii_lower = [](unsigned char c) {
+		return (c >= 'A' && c <= 'Z') ? static_cast<unsigned char>(c - 'A' + 'a') : c;
+	};
+	return std::ranges::search(a_str, a_substr, {}, ascii_lower, ascii_lower).begin() != a_str.end();
+}
+
+template <typename Container>
+inline void free_container(Container& container)
+{
+	Container().swap(container);
+}
+
 namespace stl
 {
 	template <class F, class T>

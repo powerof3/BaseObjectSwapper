@@ -2,11 +2,11 @@
 
 namespace RE
 {
+	inline static StringMap<const RE::TESFile*> fileCache;
+
 	RE::FormID LookupFormID(RE::FormID a_rawFormID, std::string_view a_modName)
 	{
-		static StringMap<const RE::TESFile*> files;
-
-		auto [it, result] = files.try_emplace(a_modName, nullptr);
+		auto [it, result] = fileCache.try_emplace(a_modName, nullptr);
 		if (result) {
 			it->second = RE::TESDataHandler::GetSingleton()->LookupModByName(a_modName);
 		}
@@ -21,6 +21,11 @@ namespace RE
 		formID += a_rawFormID & (file->IsLight() ? 0xFFF : 0xFFFFFF);
 
 		return formID;
+	}
+
+	void ClearFileCache()
+	{
+		free_container(fileCache);
 	}
 
 	std::pair<RE::FormID, RE::TESForm*> GetFormWithID(const std::string& a_str, bool a_resolveForm)
@@ -156,5 +161,20 @@ namespace RE
 	bool IsBaseObject(const RE::TESForm* a_form)
 	{
 		return a_form && !a_form->AsReference();
+	}
+
+	bool ContainsKeywordString(const RE::BGSKeywordForm* a_keywordForm, std::string_view a_str)
+	{
+		if (!a_keywordForm) {
+			return false;
+		}
+		bool result = false;
+		a_keywordForm->ForEachKeyword([&](RE::BGSKeyword* a_keyword) {
+			if (result = a_keyword && icontains_fast(a_keyword->formEditorID, a_str); result) {
+				return RE::BSContainer::ForEachResult::kStop;
+			}
+			return RE::BSContainer::ForEachResult::kContinue;
+		});
+		return result;
 	}
 }

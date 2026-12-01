@@ -214,12 +214,12 @@ bool ConditionalInput::IsValid(const std::string& a_string) const
 
 bool ConditionalInput::IsAnyValid(const std::string& a_string) const
 {
-	if (const auto currentLocation = GetCurrentLocation(); currentLocation && currentLocation->ContainsKeywordString(a_string)) {
+	if (const auto currentLocation = GetCurrentLocation(); ContainsKeywordString(currentLocation, a_string)) {
 		return true;
 	}
 
 	const auto keywordForm = base->As<RE::BGSKeywordForm>();
-	return keywordForm && keywordForm->ContainsKeywordString(a_string);
+	return RE::ContainsKeywordString(keywordForm, a_string);
 }
 
 bool ConditionalInput::IsValid(const ConditionData& a_data) const
