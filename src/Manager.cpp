@@ -293,9 +293,9 @@ namespace FormSwap
 			const auto count = oldConfigs.size();
 			auto       message = std::format(
 				"{}\n\n"
-				"Found {} {} INI(s) in Data folder. These configs are no longer loaded by {} {}.\n\n"
-				"Move them to Data\\{}, or run powerofthree's Config Updater (MO2 plugin or Vortex extension) to update them automatically.",
-				a_mod, count, a_suffix, a_mod, Version::NAME, a_folder);
+				"Found {} {}.ini config(s) in the Data folder. {} {} only loads configs from Data\\{}.\n\n"
+				"Move them to Data\\{}, or install powerofthree's Config Updater (MO2 plugin or Vortex extension) to move them automatically.",
+				a_mod, count, a_suffix, a_mod, Version::NAME, a_folder, a_folder);
 
 			REX::WARN("{}: {} {} INI(s) in Data not loaded. Move them to Data\\{}:", a_mod, count, a_suffix, a_folder);
 			for (const auto& config : oldConfigs) {
