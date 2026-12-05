@@ -92,14 +92,14 @@ ConditionFilters::ConditionFilters(std::vector<std::string>& a_conditions, std::
 				if (ALLEntry.empty()) {
 					continue;
 				}
-				group.emplace_back(FilterRule::FromEntry(ALLEntry));
+				group.emplace_back(FilterRule::FromEntry(std::move(ALLEntry)));
 			}
 			if (!group.empty()) {
 				ALL.emplace_back(std::move(group));
 			}
 		} else {
 			// A or *B or -C or -*D
-			ANY.emplace_back(FilterRule::FromEntry(condition));
+			ANY.emplace_back(FilterRule::FromEntry(std::move(condition)));
 		}
 	}
 
@@ -204,12 +204,11 @@ bool ConditionalInput::IsValid(const std::string& a_string) const
 		return true;
 	}
 
-	if (const auto currentLocation = GetCurrentLocation(); currentLocation && currentLocation->HasKeywordString(a_string)) {
+	if (const auto currentLocation = GetCurrentLocation(); currentLocation && currentLocation->HasKeywordByEditorID(a_string)) {
 		return true;
 	}
 
-	const auto keywordForm = base->As<RE::BGSKeywordForm>();
-	return keywordForm && keywordForm->HasKeywordString(a_string);
+	return base->HasKeywordByEditorID(a_string);
 }
 
 bool ConditionalInput::IsAnyValid(const std::string& a_string) const

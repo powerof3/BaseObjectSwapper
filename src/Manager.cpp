@@ -64,7 +64,7 @@ namespace FormSwap
 				return;
 			}
 
-			REX::WARN("No .ini files with _SWAP suffix were found in Data/BaseObjectSwapper folder, aborting...");
+			REX::WARN("No .ini files with _SWAP suffix were found in Data\\BaseObjectSwapper folder, aborting...");
 			return;
 		}
 

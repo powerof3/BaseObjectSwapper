@@ -165,16 +165,8 @@ namespace RE
 
 	bool ContainsKeywordString(const RE::BGSKeywordForm* a_keywordForm, std::string_view a_str)
 	{
-		if (!a_keywordForm) {
-			return false;
-		}
-		bool result = false;
-		a_keywordForm->ForEachKeyword([&](RE::BGSKeyword* a_keyword) {
-			if (result = a_keyword && icontains_fast(a_keyword->formEditorID, a_str); result) {
-				return RE::BSContainer::ForEachResult::kStop;
-			}
-			return RE::BSContainer::ForEachResult::kContinue;
-		});
-		return result;
+		return a_keywordForm && a_keywordForm->FindKeyword([&](const RE::BGSKeyword* a_keyword) {
+			return icontains_fast(a_keyword->formEditorID, a_str);
+		}) != nullptr;
 	}
 }
