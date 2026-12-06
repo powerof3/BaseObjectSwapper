@@ -131,9 +131,9 @@ void ObjectProperties::assign_record_flags(const std::string& a_str, bool a_unse
 ObjectProperties::ObjectProperties(const std::string& a_str)
 {
 	if (distribution::is_valid_entry(a_str)) {
-		constexpr auto split_with_regex = [](const std::string& a_str, const boost::regex& a_regex) -> std::vector<std::string> {
-			boost::sregex_token_iterator iter(a_str.begin(),
-				a_str.end(),
+		constexpr auto split_with_regex = [](const std::string& b_str, const boost::regex& a_regex) -> std::vector<std::string> {
+			boost::sregex_token_iterator iter(b_str.begin(),
+				b_str.end(),
 				a_regex,
 				-1);
 			boost::sregex_token_iterator end{};
@@ -149,7 +149,7 @@ ObjectProperties::ObjectProperties(const std::string& a_str)
 			} else if (propStr.contains("scale")) {
 				refScale = ScaleRange(propStr);
 			} else if (propStr.contains("flags")) {
-				assign_record_flags(propStr, propStr.contains("C"));
+				assign_record_flags(propStr, propStr.contains('C'));
 			}
 		}
 	}

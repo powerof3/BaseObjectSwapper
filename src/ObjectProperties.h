@@ -12,9 +12,9 @@ struct RandValueParams
 	BOS_RNG                  rng;
 	const RE::TESObjectREFR* ref;
 	std::uint64_t            entryHash;
-	bool                     clamp{ false };
 	float                    clampMin{ 0.0f };
 	float                    clampMax{ 0.0f };
+	bool                     clamp{ false };
 };
 
 struct FloatRange
@@ -45,8 +45,8 @@ public:
 	void SetScale(RE::TESObjectREFR* a_ref, RandValueParams& a_params) const;
 
 	// members
-	bool       absolute{ false };
 	FloatRange value{};
+	bool       absolute{ false };
 };
 
 struct Point3Range
@@ -63,10 +63,10 @@ public:
 	void         SetTransform(RE::NiPoint3& a_inPoint, RandValueParams& a_params) const;
 
 	// members
-	bool       relative{ false };
 	FloatRange x;
 	FloatRange y;
 	FloatRange z;
+	bool       relative{ false };
 };
 
 class ObjectProperties

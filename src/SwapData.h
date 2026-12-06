@@ -35,7 +35,7 @@ namespace FormSwap
 		[[nodiscard]] std::uint64_t GetPropertiesHash() const;
 		void                        ApplyProperties(RE::TESObjectREFR* a_ref) const;
 
-		static void GetProperties(const std::string& a_str, IndexedProperties& a_properties, bool a_resolveForm, std::function<void(RE::FormID, const RE::TESForm*, ObjectData&&)> a_func);
+		static void GetProperties(const std::string& a_str, IndexedProperties& a_properties, bool a_resolveForm, const std::function<void(RE::FormID, const RE::TESForm*, ObjectData&&)>& a_func);
 
 		// members
 		const ObjectProperties* properties{ nullptr };
@@ -55,7 +55,7 @@ namespace FormSwap
 		SwapFormData(const ObjectData& a_objectData, const FormIDOrSet& a_id);
 
 		RE::TESBoundObject* GetSwapBase(const RE::TESObjectREFR* a_ref) const;
-		static void         GetForms(const std::string& a_str, IndexedProperties& a_properties, std::function<void(RE::FormID, SwapFormData&&)> a_func);
+		static void         GetForms(const std::string& a_str, IndexedProperties& a_properties, const std::function<void(RE::FormID, SwapFormData&&)>& a_func);
 
 		SwapTargets targets{};
 

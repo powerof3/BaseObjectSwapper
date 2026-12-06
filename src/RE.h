@@ -9,18 +9,18 @@ namespace regex
 
 namespace RE
 {
-	RE::FormID                          LookupFormID(RE::FormID a_rawFormID, std::string_view a_modName);
-	void                                ClearFileCache();
-	std::pair<RE::FormID, RE::TESForm*> GetFormWithID(const std::string& a_str, bool a_resolveForm);
-	RE::FormID                          GetFormID(const std::string& a_str);
+	FormID                      LookupFormID(FormID a_rawFormID, std::string_view a_modName);
+	void                        ClearFileCache();
+	std::pair<FormID, TESForm*> GetFormWithID(const std::string& a_str, bool a_resolveForm);
+	FormID                      GetFormID(const std::string& a_str);
 
 	FormIDOrSet      GetSwapFormID(const std::string& a_str);
 	FormIDOrderedSet GetFormIDOrderedSet(const std::string& a_str);
 
-	RE::TESForm*       GetLocationOrCell(const RE::TESObjectREFR* a_ref);
-	RE::TESObjectCELL* GetParentCell(const RE::TESObjectREFR* a_ref);
-	bool               IsFixedPersistentForm(const RE::TESBoundObject* a_base);
-	RE::TESWorldSpace* GetPersistentRefWorldSpace(const RE::TESObjectREFR* a_ref);
-	bool               IsBaseObject(const RE::TESForm* a_form);
-	bool               ContainsKeywordString(const RE::BGSKeywordForm* a_keywordForm, std::string_view a_str);
+	TESForm*       GetLocationOrCell(const TESObjectREFR* a_ref);
+	TESObjectCELL* GetParentCell(const TESObjectREFR* a_ref);
+	bool           IsFixedPersistentForm(const TESBoundObject* a_base);
+	TESWorldSpace* GetPersistentRefWorldSpace(const TESObjectREFR* a_ref);
+	bool           IsBaseObject(const TESForm* a_form);
+	bool           ContainsKeywordString(const BGSKeywordForm* a_keywordForm, std::string_view a_str);
 }

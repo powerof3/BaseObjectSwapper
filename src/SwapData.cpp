@@ -57,7 +57,7 @@ namespace FormSwap
 		properties->SetRecordFlags(a_ref);
 	}
 
-	void ObjectData::GetProperties(const std::string& a_str, IndexedProperties& a_properties, bool a_resolveForm, std::function<void(RE::FormID, const RE::TESForm*, ObjectData&&)> a_func)
+	void ObjectData::GetProperties(const std::string& a_str, IndexedProperties& a_properties, bool a_resolveForm, const std::function<void(RE::FormID, const RE::TESForm*, ObjectData&&)>& a_func)
 	{
 		const auto formPair = REX::STR::SPLIT(a_str, "|");
 		if (const auto [baseFormID, baseForm] = RE::GetFormWithID(formPair[0], a_resolveForm); baseFormID != 0) {
@@ -81,7 +81,9 @@ namespace FormSwap
 		std::vector<RE::TESBoundObject*> targets;
 		targets.reserve(ids.size());
 		for (const auto id : ids) {
-			targets.emplace_back(RE::TESForm::LookupByID<RE::TESBoundObject>(id));
+			if (const auto target = RE::TESForm::LookupByID<RE::TESBoundObject>(id)) {
+				targets.push_back(target);
+			}
 		}
 		return targets;
 	}
@@ -114,7 +116,7 @@ namespace FormSwap
 		return nullptr;
 	}
 
-	void SwapFormData::GetForms(const std::string& a_str, IndexedProperties& a_properties, std::function<void(RE::FormID, SwapFormData&&)> a_func)
+	void SwapFormData::GetForms(const std::string& a_str, IndexedProperties& a_properties, const std::function<void(RE::FormID, SwapFormData&&)>& a_func)
 	{
 		constexpr auto swap_empty = [](const FormIDOrSet& a_set) {
 			if (const auto formID = std::get_if<RE::FormID>(&a_set); formID) {
@@ -174,8 +176,7 @@ namespace FormSwap
 					for (auto itBaseFormID : baseFormIDs) {
 						const auto setEnd = std::distance(swapFormIDs.begin(), swapFormIDs.end()) - 1;
 						const auto randIt = rng.Generate<std::int64_t>(0, setEnd);
-						auto       swapFormID = swapFormIDs.extract(*std::next(swapFormIDs.begin(), randIt));
-						if (swapFormID) {
+						if (auto swapFormID = swapFormIDs.extract(*std::next(swapFormIDs.begin(), randIt))) {
 							a_func(itBaseFormID, SwapFormData(objectData, swapFormID.value()));
 						}
 					}

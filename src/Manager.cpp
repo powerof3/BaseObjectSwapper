@@ -408,9 +408,9 @@ namespace FormSwap
 
 		// get base
 		const auto get_swap_base = [a_ref](const SwapFormDataVec& a_swaps) -> SwapFormResult {
-			for (auto& swapData : a_swaps) {
-				if (auto swapObject = swapData.GetSwapBase(a_ref)) {
-					return { swapObject, &swapData };
+			for (auto& swap : a_swaps) {
+				if (auto swapObject = swap.GetSwapBase(a_ref)) {
+					return { swapObject, &swap };
 				}
 			}
 			return {};
