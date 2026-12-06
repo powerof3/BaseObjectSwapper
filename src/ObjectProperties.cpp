@@ -149,7 +149,7 @@ ObjectProperties::ObjectProperties(const std::string& a_str)
 			} else if (propStr.contains("scale")) {
 				refScale = ScaleRange(propStr);
 			} else if (propStr.contains("flags")) {
-				assign_record_flags(propStr, propStr.contains('C'));
+				assign_record_flags(propStr, propStr.contains("flagsC"));
 			}
 		}
 	}

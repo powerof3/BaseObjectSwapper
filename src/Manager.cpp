@@ -100,7 +100,7 @@ namespace FormSwap
 
 					REX::INFO("\treading [{}] : {} conditions", splitSection[0], conditions.size());
 
-					const auto processedConditions = std::make_shared<const ConditionFilters>(conditions, fileIndex);
+					const auto processedConditions = std::make_shared<const ConditionFilters>(std::move(conditions), fileIndex);
 
 					CSimpleIniA::TNamesDepend values;
 					ini.GetAllKeys(section.c_str(), values);

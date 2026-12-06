@@ -53,15 +53,15 @@ FilterRule FilterRule::FromEntry(std::string a_entry)
 		a_entry.erase(0, 1);  // Guard
 	}
 
-	return FilterRule(hasExcludeModifier, hasPartialModifier, a_entry);
+	return FilterRule(hasExcludeModifier, hasPartialModifier, std::move(a_entry));
 }
 
-FilterRule::FilterRule(bool a_excludeModifier, bool a_partialModifier, const std::string& a_value) :
+FilterRule::FilterRule(bool a_excludeModifier, bool a_partialModifier, std::string a_value) :
 	excludeModifier(a_excludeModifier),
 	partialModifier(a_partialModifier)
 {
 	if (a_partialModifier) {
-		data = a_value;
+		data = std::move(a_value);
 		return;
 	}
 	if (const auto [processedID, form] = RE::GetFormWithID(a_value, true); processedID != 0) {
@@ -72,11 +72,11 @@ FilterRule::FilterRule(bool a_excludeModifier, bool a_partialModifier, const std
 		}
 	} else {
 		REX::ERROR("\t\tFilter [{}] INFO - unable to find form, treating filter as FF keyword or cell editorID", a_value);
-		data = a_value;
+		data = std::move(a_value);
 	}
 }
 
-ConditionFilters::ConditionFilters(std::vector<std::string>& a_conditions, std::uint32_t a_fileIndex) :
+ConditionFilters::ConditionFilters(std::vector<std::string> a_conditions, std::uint32_t a_fileIndex) :
 	fileIndex(a_fileIndex)
 {
 	for (auto& condition : a_conditions) {

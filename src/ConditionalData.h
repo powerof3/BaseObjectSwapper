@@ -16,7 +16,7 @@ struct FilterRule
 	ConditionData data{};
 
 private:
-	FilterRule(bool a_excludeModifier, bool a_partialModifier, const std::string& a_value);
+	FilterRule(bool a_excludeModifier, bool a_partialModifier, std::string a_value);
 };
 
 using FilterGroup = std::vector<FilterRule>;  // Guard+*Mage+-Thief+-*Bandit
@@ -24,7 +24,7 @@ using FilterGroup = std::vector<FilterRule>;  // Guard+*Mage+-Thief+-*Bandit
 struct ConditionFilters
 {
 	ConditionFilters() = default;
-	ConditionFilters(std::vector<std::string>& a_conditions, std::uint32_t a_fileIndex);
+	ConditionFilters(std::vector<std::string> a_conditions, std::uint32_t a_fileIndex);
 
 	// members
 	std::vector<FilterGroup> ALL{};  // Guard+*Mage,-Thief+Horse
