@@ -111,27 +111,33 @@ ConditionFilters::ConditionFilters(std::vector<std::string> a_conditions, std::u
 
 std::string_view ConditionalInput::GetCurrentCellEDID() const
 {
-	if (!lazyCellEDID) {
-		lazyCellEDID = currentCell ? currentCell->GetFormEditorID() : std::string_view{};
+	if (!cacheCellEDID) {
+		if (currentCell) {
+			cellEDID = currentCell->GetFormEditorID();
+		}
+		cacheCellEDID = true;
 	}
-	return *lazyCellEDID;
+	return cellEDID;
 }
 
 RE::BGSLocation* ConditionalInput::GetCurrentLocation() const
 {
-	if (!lazyLocation) {
-		lazyLocation = ref->GetCurrentLocation();
+	if (!cacheLocation) {
+		location = ref->GetCurrentLocation();
+		cacheLocation = true;	
 	}
-	return *lazyLocation;
+	return location;
 }
 
 RE::TESRegionList* ConditionalInput::GetCurrentRegionList() const
-
 {
-	if (!lazyRegionList) {
-		lazyRegionList = currentCell ? currentCell->GetRegionList(false) : nullptr;
+	if (!cacheRegionList) {
+		if (currentCell) {
+			regionList = currentCell->GetRegionList(false);
+		}
+		cacheRegionList = true;
 	}
-	return *lazyRegionList;
+	return regionList;
 }
 
 bool ConditionalInput::IsValid(RE::FormID a_formID) const
@@ -145,9 +151,9 @@ bool ConditionalInput::IsValid(RE::TESForm* a_form) const
 		switch (a_form->GetFormType()) {
 		case RE::FormType::Location:
 			{
-				const auto location = a_form->As<RE::BGSLocation>();
+				const auto formLocation = a_form->As<RE::BGSLocation>();
 				const auto currentLocation = GetCurrentLocation();
-				return currentLocation && (currentLocation == location || currentLocation->IsParent(location));
+				return currentLocation && (currentLocation == formLocation || currentLocation->IsParent(formLocation));
 			}
 		case RE::FormType::Region:
 			{

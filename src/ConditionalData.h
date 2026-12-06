@@ -67,7 +67,11 @@ struct ConditionalInput
 	RE::TESWorldSpace*       currentWorldspace;
 
 private:
-	mutable std::optional<std::string_view>   lazyCellEDID{};
-	mutable std::optional<RE::BGSLocation*>   lazyLocation{};
-	mutable std::optional<RE::TESRegionList*> lazyRegionList{};
+	mutable std::string_view   cellEDID{};
+	mutable RE::BGSLocation*   location{};
+	mutable RE::TESRegionList* regionList{};
+
+	mutable bool cacheCellEDID{ false };
+	mutable bool cacheLocation{ false };
+	mutable bool cacheRegionList{ false };
 };
